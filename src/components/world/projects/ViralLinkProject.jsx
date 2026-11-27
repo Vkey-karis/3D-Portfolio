@@ -70,7 +70,10 @@ export function ViralLinkProject({ isHighlighted, reducedMotion }) {
       </mesh>
 
       <InWorldScreen
-        position={[0, 5.7, 0]}
+        position={[2.7, 1.95, -2.7]}
+        rotation={[0, (3 * Math.PI) / 4, 0]}
+        billboard={false}
+        stand
         active={isHighlighted}
         eyebrow={PROJECT.category}
         title={PROJECT.shortTitle || PROJECT.title}

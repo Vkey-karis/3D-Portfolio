@@ -217,7 +217,10 @@ export function SolarPumpProject({ isHighlighted, reducedMotion }) {
 
       {/* In-World Screen */}
       <InWorldScreen
-        position={[0, 5.2, -1.2]}
+        position={[2.95, 1.95, 2.95]}
+        rotation={[0, Math.PI / 4, 0]}
+        billboard={false}
+        stand
         active={isHighlighted}
         eyebrow={PROJECT.category}
         title={PROJECT.shortTitle || PROJECT.title}

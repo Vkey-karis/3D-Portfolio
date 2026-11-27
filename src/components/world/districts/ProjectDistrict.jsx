@@ -6,40 +6,6 @@ import { ViralLinkProject } from '../projects/ViralLinkProject';
 import { ProBoostProject } from '../projects/ProBoostProject';
 import { getTerrainHeight } from '../../../utils/movementUtils';
 
-function CourtyardTreePad({ position }) {
-  return (
-    <group position={position}>
-      {/* Illuminated Circular Planter Pad */}
-      <mesh position={[0, 0.12, 0]} receiveShadow castShadow>
-        <cylinderGeometry args={[1.45, 1.6, 0.24, 24]} />
-        <meshStandardMaterial color="#d8dde0" roughness={0.45} metalness={0.15} />
-      </mesh>
-      <mesh position={[0, 0.25, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[1.32, 1.46, 28]} />
-        <meshStandardMaterial color="#68e1f5" emissive="#68e1f5" emissiveIntensity={1.1} />
-      </mesh>
-      {/* Sculptural Twisted Trunk */}
-      <mesh position={[0, 1.15, 0]} castShadow>
-        <cylinderGeometry args={[0.14, 0.26, 1.8, 8]} />
-        <meshStandardMaterial color="#2c3338" roughness={0.6} metalness={0.3} />
-      </mesh>
-      {/* Stylized Canopy Clusters */}
-      <mesh position={[0, 2.25, 0]} castShadow>
-        <dodecahedronGeometry args={[0.95, 1]} />
-        <meshStandardMaterial color="#5c7d56" roughness={0.78} />
-      </mesh>
-      <mesh position={[0.55, 2.45, 0.3]} castShadow>
-        <dodecahedronGeometry args={[0.62, 1]} />
-        <meshStandardMaterial color="#709468" roughness={0.78} />
-      </mesh>
-      <mesh position={[-0.45, 2.35, -0.35]} castShadow>
-        <dodecahedronGeometry args={[0.55, 1]} />
-        <meshStandardMaterial color="#4b6946" roughness={0.8} />
-      </mesh>
-    </group>
-  );
-}
-
 export function ProjectDistrict({ activeInteractableId, reducedMotion }) {
   const y = getTerrainHeight(-29, 8);
 
@@ -73,11 +39,6 @@ export function ProjectDistrict({ activeInteractableId, reducedMotion }) {
             </mesh>
           ))}
         </group>
-
-        {/* Three Illuminated Courtyard Planter Pads */}
-        <CourtyardTreePad position={[0, 0.12, -3.5]} />
-        <CourtyardTreePad position={[-3.2, 0.12, 2.8]} />
-        <CourtyardTreePad position={[3.2, 0.12, 2.8]} />
 
         <Text
           position={[0, 0.25, 0]}

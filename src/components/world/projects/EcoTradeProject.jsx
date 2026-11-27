@@ -60,7 +60,10 @@ export function EcoTradeProject({ isHighlighted }) {
       ))}
 
       <InWorldScreen
-        position={[0, 4.9, 0]}
+        position={[-2.05, 1.95, 3.2]}
+        rotation={[0, -0.574, 0]}
+        billboard={false}
+        stand
         active={isHighlighted}
         eyebrow={PROJECT.category}
         title={PROJECT.shortTitle || PROJECT.title}

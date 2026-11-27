@@ -58,7 +58,10 @@ export function ProBoostProject({ isHighlighted }) {
       ))}
 
       <InWorldScreen
-        position={[0, 5.2, 0]}
+        position={[-2.05, 1.95, -3.2]}
+        rotation={[0, -2.567, 0]}
+        billboard={false}
+        stand
         active={isHighlighted}
         eyebrow={PROJECT.category}
         title={PROJECT.shortTitle || PROJECT.title}

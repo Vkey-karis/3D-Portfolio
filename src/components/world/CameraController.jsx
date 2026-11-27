@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
+import { ACTIVE_SCREEN_FOCUS } from './InWorldScreen';
 
 function isDescendantOf(obj, ancestor) {
   let curr = obj;
@@ -55,6 +56,8 @@ export function CameraController({
   const rayDirRef = useRef(new THREE.Vector3());
   const desiredPosRef = useRef(new THREE.Vector3());
   const desiredLookRef = useRef(new THREE.Vector3());
+  const userOrbitedInFocusRef = useRef(false);
+  const wasScreenFocusedRef = useRef(false);
 
   useEffect(() => {
     const dom = gl.domElement;
@@ -63,6 +66,9 @@ export function CameraController({
       if (!isExploring || disabled) return;
       if (e.button !== 0 && e.button !== 2) return;
       isDraggingRef.current = true;
+      if (ACTIVE_SCREEN_FOCUS.active) {
+        userOrbitedInFocusRef.current = true;
+      }
       lastPointerRef.current = { x: e.clientX, y: e.clientY };
     };
 
@@ -160,6 +166,37 @@ export function CameraController({
 
       camera.position.lerp(desiredPos, damp);
       lookAtTargetRef.current.lerp(desiredLook, damp);
+      camera.lookAt(lookAtTargetRef.current);
+      return;
+    }
+
+    // Auto-frame active InWorldScreen when standing near it (unless user manually orbited)
+    if (!ACTIVE_SCREEN_FOCUS.active) {
+      userOrbitedInFocusRef.current = false;
+      wasScreenFocusedRef.current = false;
+    } else if (!userOrbitedInFocusRef.current) {
+      wasScreenFocusedRef.current = true;
+      const targetPos = ACTIVE_SCREEN_FOCUS.worldPos;
+      const desiredLook = desiredLookRef.current.copy(targetPos);
+      let desiredPos;
+
+      if (!ACTIVE_SCREEN_FOCUS.billboard) {
+        desiredPos = desiredPosRef.current
+          .copy(targetPos)
+          .addScaledVector(ACTIVE_SCREEN_FOCUS.worldNormal, 5.1);
+        desiredPos.y = Math.max(targetPos.y + 0.15, charPos.y + 1.5);
+      } else {
+        const horizDist = 6.2;
+        desiredPos = desiredPosRef.current.set(
+          targetPos.x + Math.sin(yaw) * horizDist,
+          Math.max(targetPos.y + 0.5, charPos.y + 2.2),
+          targetPos.z + Math.cos(yaw) * horizDist
+        );
+      }
+
+      const focusDamp = reducedMotion ? 1 : 1 - Math.exp(-5.0 * delta);
+      camera.position.lerp(desiredPos, focusDamp);
+      lookAtTargetRef.current.lerp(desiredLook, focusDamp);
       camera.lookAt(lookAtTargetRef.current);
       return;
     }
