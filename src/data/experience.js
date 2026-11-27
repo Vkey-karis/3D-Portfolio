@@ -1,0 +1,81 @@
+export const EXPERIENCES = [
+  {
+    id: 'exp-freshie-brands',
+    company: 'Freshie Brands',
+    position: 'Web Developer & Graphics Designer',
+    dates: '2026 – Present',
+    isPendingDetails: false,
+    summary:
+      'I combine full-stack web development with visual communication and graphic design at Freshie Brands.',
+    responsibilities: [
+      'I handle web development and digital experience design.',
+      'I create graphic design and visual brand assets.',
+    ],
+    position3D: [-8.5, 0, -25.5],
+    linkedProjectId: null,
+  },
+  {
+    id: 'exp-solar-pump',
+    company: 'Solar Pump Monitoring Project',
+    position: 'Software & IT Support Technician',
+    dates: '2024',
+    isPendingDetails: false,
+    summary:
+      'I supported the development, integration, testing, and deployment of a real-time monitoring dashboard for solar-powered pumping systems.',
+    responsibilities: [
+      'I supported development of a real-time monitoring dashboard for solar-powered pumping systems.',
+      'I assisted in integrating monitoring components and system performance tracking.',
+      'I conducted testing, troubleshooting, and deployment activities.',
+      'I produced technical documentation and user support materials.',
+      'I collaborated with technical teams to improve overall system reliability.',
+    ],
+    position3D: [-8.5, 0, -35.5],
+    linkedProjectId: 'project-solarpump',
+  },
+  {
+    id: 'exp-phone-repair',
+    company: 'Phone Repair Service',
+    position: 'Technical Support Specialist',
+    dates: '2020 – 2024',
+    isPendingDetails: false,
+    summary:
+      'I diagnosed and resolved hardware and software faults across smartphones while maintaining detailed service records.',
+    responsibilities: [
+      'I diagnosed and repaired hardware and software faults across a wide range of smartphones.',
+      'I performed component replacement, software troubleshooting, and device optimization.',
+      'I maintained detailed service documentation and customer support records.',
+      'I delivered technical support while maintaining customer satisfaction.',
+    ],
+    position3D: [8.5, 0, -25.5],
+    linkedProjectId: null,
+  },
+  {
+    id: 'exp-kna',
+    company: 'Kenya News Agency',
+    position: 'Technical Support Engineer (Intern)',
+    dates: null,
+    isPendingDetails: false,
+    summary:
+      'I supported organizational IT operations, troubleshooting, system maintenance, and user training.',
+    responsibilities: [
+      'I diagnosed and resolved software and hardware issues.',
+      'I assisted users with technical troubleshooting.',
+      'I supported deployment and maintenance of organizational IT systems.',
+      'I conducted user training and technical documentation.',
+    ],
+    position3D: [8.5, 0, -35.5],
+    linkedProjectId: null,
+  },
+  {
+    id: 'exp-vantage-point',
+    company: 'Vantage Point Digital',
+    position: null,
+    dates: null,
+    isPendingDetails: true,
+    pendingMessage: 'Experience details coming soon',
+    summary: null,
+    responsibilities: [],
+    position3D: [-11.5, 0, -30.5],
+    linkedProjectId: null,
+  },
+];
